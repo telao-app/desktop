@@ -36,13 +36,13 @@ const URL_PADRAO: &str = "https://app.telao-app.com.br";
 #[cfg(target_os = "macos")]
 const UA_MAC: &str = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)";
 
-#[cfg_attr(mobile, tauri::mobile_entry_point)]
 /// A chamada em tela cheia (Fullscreen API) leva a janela junto: no Mac o WebView não sai da janela sozinho.
 #[tauri::command]
 fn tela_cheia(janela: tauri::Window, ligar: bool) {
   let _ = janela.set_fullscreen(ligar);
 }
 
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
   let app = tauri::Builder::default().plugin(tauri_plugin_opener::init());
   #[cfg(desktop)]
