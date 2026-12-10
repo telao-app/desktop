@@ -39,7 +39,10 @@ const UA_MAC: &str = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKi
 /// A chamada em tela cheia (Fullscreen API) leva a janela junto: no Mac o WebView não sai da janela sozinho.
 #[tauri::command]
 fn tela_cheia(janela: tauri::Window, ligar: bool) {
+  #[cfg(desktop)]
   let _ = janela.set_fullscreen(ligar);
+  #[cfg(mobile)]
+  let _ = (janela, ligar); // no celular não há janela para pôr em tela cheia
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
