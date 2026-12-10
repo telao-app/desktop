@@ -17,6 +17,7 @@ fn main() {
     "captura",
     "captura_parar",
     "captura_estado",
+    "tela_cheia",
   ])))
   .expect("tauri-build");
 }
