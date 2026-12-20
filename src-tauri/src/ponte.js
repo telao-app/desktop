@@ -9,7 +9,7 @@
 // - window.telaoDesktop.jogo: nome do jogo aberto ("Jogando X"), ou null.
 // - window.telaoDesktop.musica: "Artista - Música" tocando no Spotify ("Ouvindo X"), ou null.
 // - Ctrl+Shift+D (⌘⇧D no Mac): diagnóstico da transmissão.
-// - Tela cheia da chamada: a janela entra e sai junto.
+// - window.telaoDesktop.telaCheia(ligar): a janela em tela cheia (o site chama no botão de tela cheia da chamada).
 (() => {
   const T = window.__TAURI_INTERNALS__;
   if (!T || window.telaoDesktop) return;
@@ -41,13 +41,10 @@
     abrirComPc: (ligar) => T.invoke("abrir_com_pc", { ligar: ligar ?? null }),
     notificacoes: true,
     atualizacao: () => T.invoke("atualizacao"), // versão nova pronta ("0.2.5") ou null
+    // tela cheia da chamada: o site liga/desliga a janela (a Fullscreen API do WebView do Mac brigava com a janela)
+    telaCheia: (ligar) => T.invoke("tela_cheia", { ligar }),
     atualizar: () => T.invoke("atualizar"), // instala e reabre, como o "Reiniciar agora" do aviso // o site liga as notificações uma vez nesta versão (antes no Mac elas nem existiam no app)
   };
-
-  // Tela cheia de um elemento (a chamada) põe a janela em tela cheia; sair dela (botão, Esc) devolve a janela.
-  const telaCheia = () => T.invoke("tela_cheia", { ligar: !!(document.fullscreenElement ?? document.webkitFullscreenElement) }).catch(() => {});
-  document.addEventListener("fullscreenchange", telaCheia);
-  document.addEventListener("webkitfullscreenchange", telaCheia);
 
   // Notificação do navegador vira a do sistema: o site segue usando `new Notification(...)` e o `onclick` dela (abrir a
   // sala), e o app mostra a nativa. No Mac o WebKit do app nem tem essa API. Permissão: o próprio sistema cuida.
